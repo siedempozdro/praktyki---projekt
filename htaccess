@@ -1,0 +1,25 @@
+
+# DrivePoint - konfiguracja Apache
+
+Options -Indexes
+
+# Ochrona plikow zawierajacych dane
+<FilesMatch "^(users\.json|\.env|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+
+# Blokada dostepu do plikow konfiguracyjnych i kopii zapasowych
+<FilesMatch "\.(sql|bak|backup|old|ini|log|conf)$">
+    Require all denied
+</FilesMatch>
+
+# Blokada plikow ukrytych
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Ochrona przed odczytem plikow tymczasowych
+<FilesMatch "~$">
+    Require all denied
+</FilesMatch>
+
